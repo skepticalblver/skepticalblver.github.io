@@ -1,628 +1,435 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Howard Chen</title>
-    <link rel="icon" href="figures/favicon.ico" type="image/png" sizes="16x16">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="Connect Multipurpose  Landing Page Template Template">
-    <meta name="keywords" content="Connect HTML Template, Connect Landing Page Template,  Landing Page Template">
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800,900%7COpen+Sans:300,400,500" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/animate.css"> <!-- Resource style -->
-    <script src="https://kit.fontawesome.com/594e287a36.js" crossorigin="anonymous"></script>
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <!--<script src="https://kit.fontawesome.com/a46ff28848.js" crossorigin="anonymous"></script>
-    -->
-    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Howard Chen — Assistant Professor of Space Sciences at Florida Tech. Research in exoplanet atmospheres, planetary dynamics, climate, formation, and habitability.">
+  <meta name="theme-color" content="#0b101b">
+  <title>Howard Chen | Planetary Dynamics Group</title>
+  <link rel="icon" href="figures/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d16;
+      --panel: rgba(13, 20, 32, .91);
+      --card: rgba(9, 15, 25, .68);
+      --line: rgba(190, 211, 236, .16);
+      --line-strong: rgba(190, 211, 236, .28);
+      --title: #f4f7fc;
+      --text: #cdd5e0;
+      --muted: #a8bbd1;
+      --link: #c9ddfa;
+      --max: 1180px;
+      --heading: 'Montserrat', Arial, sans-serif;
+      --body: 'Open Sans', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; color: var(--text); font-family: var(--body); font-size: 16px;
+      line-height: 1.75; background: var(--bg); -webkit-font-smoothing: antialiased;
+      position: relative; min-width: 280px;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(140deg, rgba(6, 11, 19, .86), rgba(8, 15, 25, .92)), url('figures/background.jpg');
+      background-position: center; background-size: cover;
+    }
+    h1, h2, h3, p, blockquote, figure { margin: 0; }
+    h1, h2, h3 { color: var(--title); font-family: var(--heading); }
+    h1, h2 { line-height: 1.16; letter-spacing: -.035em; }
+    h3 { line-height: 1.4; letter-spacing: -.018em; }
+    a { color: var(--link); text-decoration-thickness: .065em; text-underline-offset: .21em; }
+    a:hover { color: #fff; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #bed9fb; outline-offset: 5px; }
+    img { max-width: 100%; display: block; height: auto; }
+    .skip-link { position: fixed; inset: 8px auto auto 8px; z-index: 100; transform: translateY(-180%); padding: 12px 20px; background: white; color: #101824; border-radius: 6px; }
+    .skip-link:focus { transform: none; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50; background: rgba(8,13,22,.95);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 clamp(18px, 3.2vw, 40px);
+      min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 26px;
+    }
+    .site-name { color: var(--title); font: 700 20px/1.2 var(--heading); letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
+    .site-nav { display: flex; align-items: center; gap: clamp(13px,2.3vw,30px); }
+    .site-nav a { color: #c3ccda; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: #fff; }
+    .menu-toggle { display: none; border: 1px solid var(--line-strong); background: transparent; width: 42px; height: 42px; border-radius: 7px; cursor: pointer; padding: 10px; }
+    .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--title); margin: 4px 0; border-radius: 1px; }
+    .page { max-width: var(--max); margin: 0 auto; padding: 28px clamp(18px, 3.2vw, 40px) 20px; }
+    .panel, .hero { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 18px 54px rgba(0,0,0,.15); }
+    .hero { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: clamp(28px,5vw,65px); align-items: center; padding: clamp(28px, 5vw, 62px); margin-bottom: 28px; overflow: hidden; }
+    .hero-role { color: var(--muted); font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(43px,6.2vw,79px); font-weight: 800; margin-bottom: 15px; }
+    .hero h2 { font-size: clamp(19px,2.6vw,31px); font-weight: 500; line-height: 1.4; letter-spacing: -.025em; }
+    .hero-affiliation { color: var(--muted); font-size: 17px; margin: 7px 0 23px; }
+    .hero-actions, .hero-social, .paper-links, .news-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .primary-action, .secondary-action { display: inline-flex; align-items: center; justify-content: center; padding: 10px 17px; min-height: 43px; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 6px; }
+    .primary-action { color: #0e1927; background: #d0e2f9; border: 1px solid #d0e2f9; }
+    .primary-action:hover { color: #07111e; background: #fff; border-color: #fff; }
+    .secondary-action { color: var(--link); background: #111d2b; border: 1px solid var(--line-strong); }
+    .secondary-action:hover { background: #1b2a3b; }
+    .hero-social { margin-top: 19px; gap: 8px 20px; font-size: 13px; font-weight: 600; }
+    .hero-social a { text-decoration: none; }
+    .hero-social span { font-size: .9em; color: var(--muted); }
+    .hero-quote { border-left: 2px solid var(--line-strong); margin-top: 28px; padding-left: 15px; max-width: 550px; color: #c1cdda; }
+    .hero-quote p { font-size: 14px; line-height: 1.75; font-style: italic; }
+    cite { display: block; color: var(--muted); font-size: 12px; font-weight: 600; font-style: normal; margin-top: 6px; }
+    .hero-portrait { min-width: 0; max-width: 390px; width: 100%; justify-self: center; }
+    .portrait-image { width: 100%; max-height: 390px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); background: #0a111c; }
+    .institution-logos { display: flex; align-items: center; justify-content: center; gap: clamp(18px,3vw,35px); padding-top: 20px; }
+    .institution-logo { display: grid; place-items: center; min-width: 0; }
+    .institution-logo img { height: 52px; width: auto; max-width: 160px; object-fit: contain; }
+    .institution-logo .nasa-logo { height: 72px; }
+    .panel { padding: clamp(24px, 4vw, 44px); margin: 28px 0; scroll-margin-top: 12px; }
+    .section-title { font-size: clamp(28px,3.4vw,38px); font-weight: 700; margin-bottom: 26px; }
+    .news-panel { background: rgba(13,20,32,.91); }
+    .news-list { display: grid; }
+    .news-item { padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .news-item:first-child { padding-top: 0; }
+    .news-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .news-meta { color: #b7cbe2; font-weight: 600; font-size: 13px; margin: 0 0 7px; }
+    .news-item h3 { font-size: clamp(18px,2.05vw,23px); font-weight: 500; margin-bottom: 10px; }
+    .news-copy { line-height: 1.8; }
+    .news-links { gap: 8px 24px; margin-top: 10px; }
+    .text-link { font-size: 14px; text-decoration: underline; font-weight: 600; }
+    .prose { color: var(--text); }
+    .prose p { margin: 0 0 14px; line-height: 1.83; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose h3 { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+    .about-copy { max-width: 975px; }
+    .research-quote { margin: -7px 0 27px; color: #c5d0df; font-size: 15px; border-left: 2px solid var(--line-strong); padding-left: 14px; }
+    .research-quote p { font-style: italic; }
+    .research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .research-card, .editorial-card { border: 1px solid var(--line); border-radius: 9px; background: var(--card); overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
+    .research-visual { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 1.15; border-bottom: 1px solid var(--line); background: rgba(8,13,22,.70); padding: 17px; overflow: hidden; }
+    .research-visual img { width: 100%; height: 100%; object-fit: contain; }
+    .research-body { padding: 21px 22px 23px; display: flex; flex-direction: column; flex: 1; }
+    .research-body h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+    .research-body p { font-size: 15px; color: #c9d3e0; line-height: 1.8; margin-bottom: 19px; }
+    .paper-links { margin-top: auto; gap: 8px; }
+    .paper-link { display: inline-flex; padding: 6px 11px; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line-strong); border-radius: 5px; background: rgba(36,60,87,.18); color: var(--link); }
+    .paper-link:hover { background: rgba(60,86,116,.29); }
+    .split-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(22px,4vw,40px); align-items: start; }
+    .photo-frame { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: rgba(7,11,19,.90); min-width: 0; }
+    .photo-frame img { width: 100%; height: auto; object-fit: contain; }
+    .teaching-photo { align-self: start; }
+    .outreach-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .editorial-card .photo-frame { border: none; border-radius: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
+    .editorial-card .photo-frame img { height: 100%; object-fit: contain; }
+    .editorial-body { padding: 23px; }
+    .editorial-body p { font-size: 15px; }
+    .media-card { margin-top: 20px; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+    .media-card .photo-frame { align-self: center; aspect-ratio: auto; border-bottom: 0; background: transparent; padding: 12px; }
+    .media-card .photo-frame img { height: auto; }
+    .media-card .editorial-body { border-left: 1px solid var(--line); }
+    .personal-layout { grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); align-items: center; }
+    .go-photo img { max-height: 310px; object-fit: contain; }
+    .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 20px; }
+    .contact-grid > div { border-left: 1px solid var(--line); padding-left: 20px; }
+    .contact-grid > div:first-child { border-left: 0; padding-left: 0; }
+    .contact-grid h3 { font-size: 16px; font-weight: 600; margin-bottom: 9px; }
+    .contact-email { display: block; color: var(--title); font-weight: 700; font-size: 17px; overflow-wrap: anywhere; margin-bottom: 5px; text-decoration: none; }
+    address { font-style: normal; }
+    .contact-profiles { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .site-footer { max-width: var(--max); margin: 0 auto; padding: 0 clamp(18px,3.2vw,40px) 36px; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; color: var(--muted); font-size: 13px; }
+    .site-footer div span:first-child { font-weight: 700; color: var(--title); }
+    .footer-dash { color: #67768b; padding: 0 2px; }
+    @media (max-width: 840px) {
+      .nav-inner { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .site-nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: #0c1421; padding: 14px 22px 20px; border-bottom: 1px solid var(--line-strong); }
+      .site-nav.is-open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .site-nav a { padding: 10px 0; }
+      .hero { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 25px; padding: 30px; }
+      .hero h1 { font-size: clamp(40px,6.7vw,60px); }
+      .hero-role { font-size: 12px; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid > div:last-child { grid-column: 1 / -1; padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); }
+      .contact-profiles { flex-direction: row; flex-wrap: wrap; gap: 9px 18px; }
+    }
+    @media (max-width: 650px) {
+      body { font-size: 15px; }
+      .page { padding-top: 18px; }
+      .hero { grid-template-columns: 1fr; padding: 25px; gap: 24px; }
+      .hero-portrait { max-width: 320px; }
+      .hero-role { margin-bottom: 9px; }
+      .hero h1 { font-size: clamp(40px,10vw,60px); }
+      .hero h2 { font-size: 22px; }
+      .hero-affiliation { font-size: 15px; }
+      .hero-quote { margin-top: 22px; }
+      .section-title { margin-bottom: 20px; }
+      .panel { margin: 18px 0; padding: 24px; }
+      .research-grid, .outreach-grid, .split-layout, .media-card, .contact-grid { grid-template-columns: 1fr; }
+      .research-grid, .outreach-grid { gap: 16px; }
+      .research-body { padding: 18px; }
+      .research-visual { aspect-ratio: 16/10; padding: 13px; }
+      .editorial-body { padding: 19px; }
+      .media-card { margin-top: 16px; }
+      .media-card .editorial-body { border-left: 0; border-top: 1px solid var(--line); }
+      .personal-layout { align-items: start; }
+      .go-photo { max-width: 420px; }
+      .contact-grid > div { padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); }
+      .contact-grid > div:first-child { border: none; padding: 0; }
+      .site-footer { flex-direction: column; align-items: flex-start; padding-bottom: 26px; }
+      .news-copy { line-height: 1.78; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-    <link rel="stylesheet" href="assets/css/owl.carousel.css">
-    <link rel="stylesheet" href="assets/css/owl.theme.css">
-    <link rel="stylesheet" href="assets/css/ionicons.min.css"> <!-- Resource style -->
-    <link href="assets/css/stylesheet.css" rel="stylesheet" type="text/css" media="all" />
-  </head>
-  <body class="boxed-layout"  style="background-image:url('figures/background.jpg')">
-    <div class="wrapper">
-      <!-- Navbar Section -->
-      <nav class="navbar navbar-expand-md navbar-light bg-light fixed-top wt-border">
-        <div class="container">
-          <a class="navbar-brand" href="#">Howard Chen</a>
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-           <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ml-auto navbar-right">
-              <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About Me</a></li>
-              <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#news">News</a></li>
-              <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#research">Research</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#teaching">Teaching</a></li>
-              <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#outreach">Outreach/Media</a></li>
-              <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#contact">Contact</a></li>
-            </ul>
-          </div>
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-name" href="#main">Howard Chen</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#news">News</a>
+        <a href="#about">About Me</a>
+        <a href="#research">Research</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#outreach">Outreach/Media</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="hero-role">Assistant Professor of Space Sciences</p>
+        <h1 id="hero-title">Howard Chen</h1>
+        <h2>Computational Planetary Astrophysicist</h2>
+        <p class="hero-affiliation">Florida Institute of Technology</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#research">Explore my research</a>
+          <a class="secondary-action" href="#news">Group news</a>
         </div>
-      </nav><!-- Navbar End -->
-
-
-      <div id="main" class="main">
-        <div class="home" style="background-color:transparent">
-          <div class="container" >
-            <div class="hero-content wow fadeIn">
-              <div class="flex-split" style="background-color:transparent">
-                <div class="container" >
-                  <div class="flex-inner flex-inverted align-center">
-                    <div class="f-image f-image-inverted">
-                      <!--<img class="img-fluid" src="assets/images/head.png" alt="Feature">-->
-                    </div>
-                    <div class="f-text">
-                      <div class="left-content">
-                        <h4 style="color:#FFF">Howard Chen</h4>
-                         <h2 style="color:#FFF">Florida Institute of Technology</h2>
-                        <h2 style="color:#FFF">Computational Planetary Astrophysicist</h2>
-                        <h4>&nbsp</h4>
-                        <h4 style="color:#FFF">"The reward of the young scientist
-                            is the emotional thrill of being the first person in
-                              the history of the world to see something or to
-                                understand something."</h4>
-                        <h4 style="color:#FFF"> - Cecilia Payne-Gaposchkin</h4>
-                      <h4>&nbsp</h4>
-                        <h1>
-                          <a href="https://twitter.com/SkepticalBlver" target="_blank">
-                            <i class="fa fa-twitter fa-2x"style="color:#FFF"></i></a>
-                            &nbsp&nbsp&nbsp
-                          <a href="https://github.com/hwchen1996" target="_blank">
-                            <i class="fa fa-github fa-2x" style="color:#FFF"></i></a>
-                            &nbsp&nbsp&nbsp
-                          <a href="https://scholar.google.com/citations?user=d-TJOc4AAAAJ&hl=en"
-                             target="_blank"><i class="fa fa-google fa-2x"
-                             style="color:#FFF"></i></a>
-                        </h1>
-                          <h4>&nbsp</h4>
-                         <img class="img-fluid" src="figures/florida_tech_logo_50.png"  width="160" height="360">
-                         <img class="img-fluid" src="figures/NASA_logo.svg.png"  width="200" height="400">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div><!-- Hero End -->
-
-
-        <!--- About Section -->
-        <div id="about" class="yd-cat" style="background-color:transparent">
-          <div class="container" style="background-color:transparent">
-
-            <div class="ft-inner align-center" style="background-color:transparent"> <!-- ADD BACKGROUND HERE -->
-              <div class="ft-image wow">
-                <img class="img-fluid" src="figures/headshot_stars2.png" alt="Feature">
-              </div>
-              <div class="ft-text">
-                <div class="ft-content">
-                  <h2 style="color:#FFF">Who am I.</h2>
-                  <p style="color:#d4cfcd"> Hi, my name is Howard Chen, and I am an Assistant Professor of Space Sciences 
-                    (Astrophysics and Planetary Sciences) at the Florida Institute of Technology, located on Florida’s beautiful 
-                    Space Coast, just 40 minutes from NASA Kennedy Space Center. My research involves studying the formation, atmospheres, 
-                    dynamics, and habitability of exoplanets through primarily theory and modeling, and the occasion use of observational data.<br>
-                    
-                    <br /> 
-                    Before joining Florida Tech, I was a NASA Postdoctoral Program Fellow at the Goddard Space Flight Center (GSFC) in 2023. 
-                    I received my Ph.D. in Earth and Planetary Sciences from Northwestern University in 2022, supported by a three-year Future 
-                    Investigators in NASA Earth and Space Science and Technology (FINESST) Research Award. Prior to that, I earned my B.A. 
-                    in Physics from Boston University in 2016.  <br > 
-                    <br /> 
-                    I was born in Taipei, Taiwan, and grew up between beautiful Vancouver and rural Taiwan before moving to the United States for high school 
-                    and college. My parents, a countryside doctor and an ecologist, nurtured both my curiosity for science and my appreciation of the natural 
-                    world, an influence that continues to inspire my work today.
-                     <br><br>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-
-
-          </div>
-        </div><!-- About End -->
-
-        <!-- News Section -->
-        <section id="news" class="yd-cat" style="background-color:transparent; scroll-margin-top:90px; padding:55px 0;">
-          <div class="container">
-            <div style="max-width:1050px; margin:0 auto; border:1px solid rgba(255,255,255,0.20); border-radius:8px; padding:clamp(22px, 4vw, 48px); background:rgba(12,16,26,0.55);">
-              <h2 style="color:#FFF; font-size:30px; font-weight:700; margin-bottom:24px;">News.</h2>
-
-              <article style="padding:0 0 24px; border-bottom:1px solid rgba(255,255,255,0.16);">
-                <p style="color:#b6c8dd; font-size:13px; font-weight:600; margin-bottom:8px;">November 2026 &middot; Research funding</p>
-                <h3 style="color:#FFF; font-size:20px; line-height:1.4; margin-bottom:10px;">The TEMPO Survey receives an inaugural Schmidt Sciences FirstLight Award!</h3>
-                <p style="color:#d4cfcd; line-height:1.75; margin-bottom:12px;">
-                  I am excited to be part of the TEMPO Survey, led by Prof. Adina Feinstein at Michigan State University and selected as one of five inaugural Schmidt Sciences FirstLight projects. Our team will investigate how stellar flares and atmospheric escape shape the exoplanet population, bringing together observations and models of planetary evolution.
-                </p>
-                <a href="https://www.schmidtsciences.org/firstlight2026/" target="_blank" rel="noopener noreferrer" style="color:#c3dbff; text-decoration:underline;">Read the Schmidt Sciences announcement</a>
-              </article>
-
-              <article style="padding:24px 0; border-bottom:1px solid rgba(255,255,255,0.16);">
-                <p style="color:#b6c8dd; font-size:13px; font-weight:600; margin-bottom:8px;">February 2026 &middot; Publication &amp; media coverage</p>
-                <h3 style="color:#FFF; font-size:20px; line-height:1.4; margin-bottom:10px;">Our study of the young TOI-2076 planetary system in <i>Nature Astronomy</i></h3>
-                <p style="color:#d4cfcd; line-height:1.75; margin-bottom:12px;">
-                  Our paper, <i>An adolescent and near-resonant planetary system near the end of photoevaporation</i>, examines four young planets around the roughly 200-million-year-old star TOI-2076. My contribution involved modeling the evolution of their primordial atmospheres, showing how photoevaporation can account for the observed differences in atmospheric mass. Our work was featured in the Spring 2026 issue of <i>Florida Tech Magazine</i> and in the Fall 2026 issue of <i>The Conduit</i>, the College of Engineering and Science magazine.
-                </p>
-                <div style="display:flex; flex-wrap:wrap; gap:8px 20px;">
-                  <a href="https://www.nature.com/articles/s41550-026-02795-9" target="_blank" rel="noopener noreferrer" style="color:#c3dbff; text-decoration:underline;">Read the Nature Astronomy paper</a>
-                  <a href="https://www.fit.edu/media/pprdocs/magazines/ftm/20260285_FINALweb_FTM-SP26_accessible.pdf#page=14" target="_blank" rel="noopener noreferrer" style="color:#c3dbff; text-decoration:underline;">Florida Tech Magazine (Spring 2026)</a>
-                  <a href="https://www.fit.edu/media/pprdocs/coes/20260758_FINAL_COES-Newsletter-Fall-2026_accessible.pdf" target="_blank" rel="noopener noreferrer" style="color:#c3dbff; text-decoration:underline;">The Conduit (Fall 2026)</a>
-                </div>
-              </article>
-
-              <article style="padding:24px 0; border-bottom:1px solid rgba(255,255,255,0.16);">
-                <p style="color:#b6c8dd; font-size:13px; font-weight:600; margin-bottom:8px;">April 2026 &middot; Student research</p>
-                <h3 style="color:#FFF; font-size:20px; line-height:1.4; margin-bottom:10px;">Congratulations to Aida Ildirimzade on her ApJ paper!</h3>
-                <p style="color:#d4cfcd; line-height:1.75; margin-bottom:12px;">
-                  My undergraduate student Aida Ildirimzade co-authored our paper in <i>The Astrophysical Journal</i> on how surface topography modifies atmospheric circulation and warms the nightsides of tidally locked rocky exoplanets. Aida is now working on a follow-up study. Stay tuned!
-                </p>
-                <a href="https://doi.org/10.3847/1538-4357/ae4485" target="_blank" rel="noopener noreferrer" style="color:#c3dbff; text-decoration:underline;">Read the ApJ paper</a>
-              </article>
-
-              <article style="padding:24px 0 0;">
-                <p style="color:#b6c8dd; font-size:13px; font-weight:600; margin-bottom:8px;">September 2026 &middot; Research funding</p>
-                <h3 style="color:#FFF; font-size:20px; line-height:1.4; margin-bottom:10px;">We won NASA's Exoplanets Research Program (XRP) award!</h3>
-                <p style="color:#d4cfcd; line-height:1.75; margin-bottom:0;">
-                  Our group has been awarded a three-year, $480,210 NASA XRP grant for our project,
-                  <i>Unveiling Novel Spin-Orbit-Climate Dynamics on Rocky Exoplanets in Compact Multi-planet Systems</i>.
-                  The project began in September 2026 and will investigate how the coupled orbital, rotational, and climate evolution of rocky exoplanets shapes their habitability. We are thrilled about this new project!
-                </p>
-              </article>
-            </div>
-          </div>
-        </section><!-- News End -->
-
-        <!-- Features Section -->
-        <div id="research" class="ft-flex" style="background-color:transparent">
-          <div class="container">
-            <div class="cat-inner">
-              <!-- Research intro -->
-              <div class="cat-flex">
-                <div class="cat2">
-                  <h2 style="color:#FFFFFF">My Research Interests.</h2>
-                  <h4 style="color:#FFF">"The wonder is not that the field of stars is so vast, but that man has measured it"</h4>
-                  <h4 style="color:#FFF"> - Anatole France, 1844</h4>
-                  <h4>&nbsp</h4>
-                  <p>Click the buttons to read our papers.</p>
-                </div>
-              </div>
-
-<div class="row research-row">
-  <!-- LEFT COLUMN: 4 cartoons stacked -->
-  <div class="col-md-6">
-    <div class="research-img-block" style="margin-bottom: 160px;">
-      <img class="img-fluid"
-           src="figures/researchgraph3_a.png"
-           alt="Stellar flares & NOx atmospheres">
-    </div>
-
-     <div class="research-img-block" style="margin-bottom: 160px;">
-      <img class="img-fluid"
-           src="figures/researchgraph3_b.png"
-           alt="Sgr A* & panspermia">
-    </div>
-
-     <div class="research-img-block" style="margin-bottom: 150px;">
-      <img class="img-fluid"
-           src="figures/researchgraph3_c.png"
-           alt="Chaotic spin & snowball states">
-    </div>
-
-    <div class="research-img-block" style="margin-bottom: 150px;">
-      <img class="img-fluid"
-           src="figures/researchgraph3_d.png"
-           alt="Accretion & water inventories">
-    </div>
-          <div class="research-img-block" style="margin-bottom: 140px;">
-      <img class="img-fluid"
-           src="figures/researchgraph3_e.png"
-           alt="Chaotic spin & snowball states">
-    </div>
-
-          <div class="research-img-block">
-      <img class="img-fluid"
-           src="figures/researchgraph3_f.png"
-           alt="Chaotic spin & snowball states">
-    </div>
-  </div>
-
-  <!-- RIGHT COLUMN: 4 text boxes stacked (same order as cartoons) -->
-  <div class="col-md-6">
-
-    <div class="research-text-block" style="margin-bottom:40px;">
-      <div class="cat-item clr1">
-        <div class="cat-icon">
-          <div class="cat-img">
-            <img src="assets/icons/star-solid.svg" width="50" alt="Feature">
-          </div>
+        <div class="hero-social" aria-label="External academic profiles">
+          <a href="https://scholar.google.com/citations?user=d-TJOc4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/hwchen1996" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://twitter.com/SkepticalBlver" target="_blank" rel="noopener noreferrer">Twitter / X <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="cat-text">
-          <h3>How stellar activity affects exoplanet atmospheres.</h3>
-          <p>
-            We used 3D chemistry–climate models in conjunction with observational
-            measurements of distant stars to understand the affects of large stellar
-            flares on atmospheric chemistry.
-          </p>
-          <a class="btn-action btn-outline" target="_blank"
-             href="https://www.nature.com/articles/s41550-020-01264-1">
-             Read the paper</a>
+        <blockquote class="hero-quote">
+          <p>“The reward of the young scientist is the emotional thrill of being the first person in the history of the world to see something or to understand something.”</p>
+          <cite>— Cecilia Payne-Gaposchkin</cite>
+        </blockquote>
+      </div>
+      <div class="hero-portrait">
+        <img src="figures/headshot_stars2.png" alt="Howard Chen, portrait" class="portrait-image" loading="eager" decoding="async">
+        <div class="institution-logos">
+          <div class="institution-logo"><img src="figures/florida_tech_logo_50.png" alt="Florida Institute of Technology logo" class="fit-logo" loading="eager" decoding="async"></div>
+          <div class="institution-logo"><img src="figures/NASA_logo.svg.png" alt="NASA logo" class="nasa-logo" loading="eager" decoding="async"></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="research-text-block" style="margin-bottom:40px;">
-      <div class="cat-item clr1">
-        <div class="cat-icon">
-          <div class="cat-img">
-            <img src="assets/icons/satellite-dish-solid.svg" width="50" alt="Feature">
-          </div>
-        </div>
-        <div class="cat-text">
-          <h3>Habitability across the Milky Way.</h3>
-          <p>
-            We modeled how the dense center of spiral galaxies, such as the Milky Way,
-            influences planetary formation and evolution.
-          </p>
-          <a class="btn-action btn-outline" target="_blank"
-             href="https://ui.adsabs.harvard.edu/abs/2018ApJ...855L...1C/abstract">
-             Read the paper</a>
-          <a class="btn-action btn-outline" target="_blank"
-             href="https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119640912.ch9">
-             Read my contributed book chapter</a>
-        </div>
+    <section id="news" class="panel news-panel" aria-labelledby="news-title">
+      <h2 class="section-title" id="news-title">News.</h2>
+      <div class="news-list">
+          <article class="news-item">
+            <p class="news-meta">September 2026 · Research funding</p>
+            <h3>We won NASA&#x27;s Exoplanets Research Program (XRP) award!</h3>
+            <p class="news-copy">Our group has been awarded a three-year, $480,210 NASA XRP grant for our project, <i>Unveiling Novel Spin-Orbit-Climate Dynamics on Rocky Exoplanets in Compact Multi-planet Systems</i>. The project began in September 2026 and will investigate how the coupled orbital, rotational, and climate evolution of rocky exoplanets shapes their habitability. We are thrilled about this new project!</p>
+            
+          </article>
+          <article class="news-item">
+            <p class="news-meta">November 2026 · Research funding</p>
+            <h3>The TEMPO Survey receives an inaugural Schmidt Sciences FirstLight Award!</h3>
+            <p class="news-copy">I am excited to be part of the TEMPO Survey, led by Prof. Adina Feinstein at Michigan State University and selected as one of five inaugural Schmidt Sciences FirstLight projects. Our team will investigate how stellar flares and atmospheric escape shape the exoplanet population, bringing together observations and models of planetary evolution.</p>
+            <div class="news-links"><a class="text-link" href="https://www.schmidtsciences.org/firstlight2026/" target="_blank" rel="noopener noreferrer">Read the Schmidt Sciences announcement</a></div>
+          </article>
+          <article class="news-item">
+            <p class="news-meta">April 2026 · Student research</p>
+            <h3>Congratulations to Aida Ildirimzade on her ApJ paper!</h3>
+            <p class="news-copy">My undergraduate student Aida Ildirimzade co-authored our paper in <i>The Astrophysical Journal</i> on how surface topography modifies atmospheric circulation and warms the nightsides of tidally locked rocky exoplanets. Aida is now working on a follow-up study. Stay tuned!</p>
+            <div class="news-links"><a class="text-link" href="https://doi.org/10.3847/1538-4357/ae4485" target="_blank" rel="noopener noreferrer">Read the ApJ paper</a></div>
+          </article>
+          <article class="news-item">
+            <p class="news-meta">February 2026 · Publication &amp; media coverage</p>
+            <h3>Our study of the young TOI-2076 planetary system in <i>Nature Astronomy</i></h3>
+            <p class="news-copy">Our paper, <i>An adolescent and near-resonant planetary system near the end of photoevaporation</i>, examines four young planets around the roughly 200-million-year-old star TOI-2076. My contribution involved modeling the evolution of their primordial atmospheres, showing how photoevaporation can account for the observed differences in atmospheric mass. Our work was featured in the Spring 2026 issue of <i>Florida Tech Magazine</i> and in the Fall 2026 issue of <i>The Conduit</i>, the College of Engineering and Science magazine.</p>
+            <div class="news-links"><a class="text-link" href="https://www.nature.com/articles/s41550-026-02795-9" target="_blank" rel="noopener noreferrer">Read the Nature Astronomy paper</a> <a class="text-link" href="https://www.fit.edu/media/pprdocs/magazines/ftm/20260285_FINALweb_FTM-SP26_accessible.pdf#page=14" target="_blank" rel="noopener noreferrer">Florida Tech Magazine (Spring 2026)</a> <a class="text-link" href="https://www.fit.edu/media/pprdocs/coes/20260758_FINAL_COES-Newsletter-Fall-2026_accessible.pdf" target="_blank" rel="noopener noreferrer">The Conduit (Fall 2026)</a></div>
+          </article>
       </div>
-    </div>
+    </section>
 
-    <div class="research-text-block" style="margin-bottom:40px;">
-      <div class="cat-item clr3">
-        <div class="cat-icon">
-          <div class="cat-img">
-            <img src="assets/icons/globe-solid.svg" width="50" alt="Feature">
-          </div>
-        </div>
-        <div class="cat-text">
-          <h3>Applying 3D chemistry-climate models (CCM) to understand
-              planetary habitability.</h3>
-          <p>
-            Using a suite of 3D climate and chemistry models, we simulated the
-            distribution of biosignature gases and the effects of spin–orbit
-            dynamics on planetary glaciations.
-          </p>
-          <a class="btn-action btn-outline" target="_blank"
-             href="https://ui.adsabs.harvard.edu/abs/2018ApJ...868L...6C/abstract">
-             Read paper #1</a>
-          <a class="btn-action btn-outline" target="_blank"
-             href="https://ui.adsabs.harvard.edu/abs/2023ApJ...946L..32C/abstract">
-             Read paper #2</a>
-        </div>
-      </div>
-    </div>
+    <section id="about" class="panel about-panel" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">Who am I.</h2>
+      <div class="prose about-copy"><p>Hi, my name is Howard Chen, and I am an Assistant Professor of Space Sciences (Astrophysics and Planetary Sciences) at the Florida Institute of Technology, located on Florida’s beautiful Space Coast, just 40 minutes from NASA Kennedy Space Center. My research involves studying the formation, atmospheres, dynamics, and habitability of exoplanets through primarily theory and modeling, and the occasional use of observational data.</p><p>Before joining Florida Tech, I was a NASA Postdoctoral Program Fellow at the Goddard Space Flight Center (GSFC) in 2023. I received my Ph.D. in Earth and Planetary Sciences from Northwestern University in 2022, supported by a three-year Future Investigators in NASA Earth and Space Science and Technology (FINESST) Research Award. Prior to that, I earned my B.A. in Physics from Boston University in 2016. </p><p>I was born in Taipei, Taiwan, and grew up between beautiful Vancouver and rural Taiwan before moving to the United States for high school and college. My parents, a countryside doctor and an ecologist, nurtured both my curiosity for science and my appreciation of the natural world, an influence that continues to inspire my work today. </p></div>
+    </section>
 
-    <div class="research-text-block" style="margin-bottom:40px;">
-      <div class="cat-item clr2">
-        <div class="cat-icon">
-          <div class="cat-img">
-            <img src="assets/icons/forming-cloud.png" width="50" alt="Feature">
-          </div>
-        </div>
-        <div class="cat-text">
-          <h3>Volatile Accretion on Forming Young Worlds.</h3>
-          <p>
-            We integrated N-body accretion simulations with a volatile growth/loss
-            model to calculate the range of possible N₂, CO₂, and H₂O combinations
-            on TRAPPIST-1–like compact systems.
-          </p>
-          <a class="btn-action btn-outline" target="_blank"
-             href="https://iopscience.iop.org/article/10.3847/2041-8213/adf282/meta">
-             Read the paper</a>
-        </div>
-      </div>
-    </div>
-
-        <div class="research-text-block" style="margin-bottom:40px;">
-                  <div class="cat-item clr2">
-                    <div class="cat-icon">
-                      <div class="cat-img">
-                        <img src="assets/icons/satellite-solid.svg" width="50" alt="Feature">
-                      </div>
-                    </div>
-                    <div class="cat-text">
-                      <h3>Modeling JWST transmission spectra of
-                          terrestrial planets.</h3>
-                      <p>We employed 3D high-top chemistry-climate models to simulate
-                         synchronously locked planets and model their transmission
-                         spectra through the eyes of the new James Webb Space
-                         Telescope.
-                      </p>
-                      <a class="btn-action btn-outline" target="_blank"
-                         href="https://iopscience.iop.org/article/10.3847/1538-4357/ab4f7e">
-                         Read the paper</a>
-                    </div>
-                  </div>
-    </div>
-
-        <div class="research-text-block">
-                  <div class="cat-item clr2">
-                    <div class="cat-icon">
-                      <div class="cat-img">
-                        <img src="assets/icons/wind-solid.svg" width="50" alt="Feature">
-                      </div>
-                    </div>
-                    <div class="cat-text">
-
-                      <h3>Interior structure & atmospheric escape from Neptunes.</h3>
-                      <p> We modified and used stellar evolution models to calculate the interiors of
-                          photoevaporating sub-Neptune sized planets, also known as "Kepler planets".
-                      </p>
-                      <a class="btn-action btn-outline" target="_blank"
-                         href="https://ui.adsabs.harvard.edu/abs/2016ApJ...831..180C/abstract">
-                         Read the paper</a>
-                    </div>
-                  </div>
-    </div>
-
-  </div>
-</div>
-
-
-            </div><!-- cat-inner -->
-          </div><!-- container -->
-        </div><!-- Research End -->
-
-
-<div id="teaching" class="yd-cat" style="background-color:transparent">
-  <div class="container" style="background-color:transparent">
-    <div class="ft-inner align-center" style="background-color:transparent;">
-
-      <!-- TEXT FIRST -->
-      <div class="ft-text">
-        <div class="ft-content">
-          <h2 style="color:#FFF">Teaching.</h2>
-
-          <p style="color:#d4cfcd">
-            Florida Tech is one of the few institions in the world that offer degrees across astronomy, 
-            astrophysics, astrobiology, AND 
-            planetary science. As such, I have taught a broad range of courses across physics and 
-            planetary sciences at both 
-            the undergraduate and graduate levels.
-          </p>
-
-          <p style="color:#d4cfcd">
-            In my introductory courses such as PHY 2001/2002, I emphasize conceptual grounding 
-            using visual intuition and real physical examples to help students understand difficult ideas.
-          </p>
-
-          <p style="color:#d4cfcd">
-            In intermediate and advanced classes, I integrate computational modeling and research-style problem
-            solving to prepare students for scientific work. At the junior/senior level, I have taught SPS 3010
-            Geo & Planetary Physics and SPS 4031 Planet Formation.
-          </p>
-
-          <p style="color:#d4cfcd">
-            I have also developed and taught specialized upper-level electives, such as SPS 5031 
-            (Exo)planetary Atmospheres, that blend lectures, student presentations, and current research.
-          </p>
-
-          <p style="color:#d4cfcd">
-            Please feel free to contact me if you are interested in sampling my current or previous teaching materials.
-          </p>
-        </div>
-      </div>
-
-      <!-- IMAGE SECOND -->
-      <div class="ft-image wow">
-        <img class="img-fluid" src="figures/teaching1.jpg" alt="Feature">
-      </div>
-
-    </div>
-  </div>
-</div>
-
-
-
-<!-- Pricing Tables -->
-<div id="outreach" class="yd-cat" style="background-color:transparent">
-  <div class="container" style="background-color:transparent">
-    <div class="ft-inner align-center" style="background-color:transparent">
-
-      <!-- MOVE TEXT FIRST -->
-      <div class="ft-text">
-        <div class="ft-content">
-          <h2 style="color:#FFF">Outreach.</h2>
-          <p style="color:#d4cfcd">
-            I am the lead developer of lesson plans for the non-profit
-            organization <a href="https://skydayproject.com/" target="_blank">
-              Only One Sky</a>. These courses are aimed at grade school and
-            middle school aged students. The overarching goal is to combine
-            art and science to inspire wonder about the Earth and sky, and
-            transmit the importance of scientific inquiry in today's society.<br>
-            Here is an example of but one out of many contributions I have
-            made to the <i>Only One Sky</i> Organization:
-            <a href="https://skydayproject.com/stars/">Lesson on Stars</a>.<br>
-            <br>
-            During my graduate student career, I was involved in many organzations
-            focused on the Chicag-area. I was an active participant in CIERA's
-            summer
-            <a href="https://ciera.northwestern.edu/2019/08/02/students-in-2019-high-school-summer-research-experience-in-astronomy-present-their-research-at-annual-poster-session/"
-               target="_blank">
-               high school research</a> program.
-            I also volunteered at Niles Township High School District, specifically
-            being a part of the Ask an Expert Day at
-            <a href="https://www.niles-hs.k12.il.us/north"
-               target="_blank">
-               Niles North High School</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- IMAGE ON THE RIGHT? NO → LEFT NOW -->
-      <div class="ft-image wow">
-        <img class="img-fluid" src="figures/outreach1.jpg" alt="Feature">
-      </div>
-
-    </div>
-
-            <div class="ft-inner ft-inverted align-center" style="background-color:transparent">
-              <div class="ft-image f-image-inverted">
-                <img class="img-fluid" src="figures/exss4.png" alt="Feature">
-              </div>
-              <div class="ft-text">
-                <div class="ft-content">
-                  <h2 style="color:#FFF">Conference Presentations.</h2>
-                  <p style="color:#d4cfcd">
-                    I have been fortunate enough to present my research at many major
-                    astronomy & exoplanets conferences. Some venues include Extreme
-                    Solar Systems IV in Reykjavik, Iceland (pictured to the right) in 2019, 
-                    AOGS in Singapore (2023 and 2025), and ExSS V in New Zealand in 2024.
-                  </p>
-                </div>
-              </div>
+    <section id="research" class="panel research-panel" aria-labelledby="research-title">
+      <h2 class="section-title" id="research-title">My Research Interests.</h2>
+      <blockquote class="research-quote">
+        <p>“The wonder is not that the field of stars is so vast, but that man has measured it.”</p>
+        <cite>— Anatole France, 1844</cite>
+      </blockquote>
+      <div class="research-grid">
+          <article class="research-card">
+            <div class="research-visual"><img src="figures/researchgraph3_a.png" alt="Research illustration of stellar flares and atmospheric chemistry" loading="lazy" decoding="async"></div>
+            <div class="research-body">
+              <h3>How stellar activity affects exoplanet atmospheres</h3>
+              <p>We used 3D chemistry–climate models in conjunction with observational measurements of distant stars to understand the effects of large stellar flares on atmospheric chemistry.</p>
+              <div class="paper-links"><a class="paper-link" href="https://www.nature.com/articles/s41550-020-01264-1" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
             </div>
-
-            <div class="ft-inner align-center" style="background-color:transparent">
-              <div class="ft-image f-image-inverted">
-                <img class="img-fluid" src="figures/media_screenshot.png" alt="Feature">
-              </div>
-              <div class="ft-text">
-                <div class="ft-content">
-                  <h2 style="color:#FFF">Media Appearances.</h2>
-                  <p style="color:#d4cfcd">
-                    My work has attracted some media attention over the years! In
-                    particular, I have had my work on the habitability of exoplanets
-                    covered by news outlets such as
-                    <a href="https://edition.cnn.com/2025/09/18/science/exoplanet-possibly-habitable"
-                       target="_blank">
-                       CNN (latest 2025 CNN interview)</a>,
-                    <a href="https://www.cnn.com/2019/11/11/world/potentially-habitable-exoplanets-scn/index.html"
-                       target="_blank">
-                       CNN (back in 2019)</a>,
-                    <a href="https://www.newsweek.com/scientists-exoplanets-host-alien-life-1471253?utm_medium=Social&utm_source=Twitter&utm_campaign=NewsweekTwitte"
-                       target="_blank">
-                       Newsweek</a>,
-                    <a href="https://www.independent.co.uk/tech/nasa-alien-life-exoplanets-study-new-3d-chemistry-water-m-dwarf-a9199146.html"
-                       target="_blank">
-                       The Independent</a>,
-                    and
-                    <a href="https://www.geekwire.com/2019/3-d-climate-modeling-fine-tune-search-signs-alien-life/"
-                       target="_blank">
-                       Geekwire</a>.
-                    My work with Avi Loeb has been covered by
-                    <a href="https://www.space.com/39828-black-hole-bursts-create-super-earths.html"
-                       target="_blank">
-                       Space.com</a>
-                    and
-                    <a href="https://physicstoday.scitation.org/do/10.1063/pt.6.1.20180319a/full/"
-                       target="_blank">
-                       Physics Today</a>.
-                  </p>
-                </div>
-              </div>
+          </article>
+          <article class="research-card">
+            <div class="research-visual"><img src="figures/researchgraph3_b.png" alt="Research illustration of planetary evolution near the Galactic center" loading="lazy" decoding="async"></div>
+            <div class="research-body">
+              <h3>Habitability across the Milky Way</h3>
+              <p>We modeled how the dense center of spiral galaxies, such as the Milky Way, influences planetary formation and evolution.</p>
+              <div class="paper-links"><a class="paper-link" href="https://ui.adsabs.harvard.edu/abs/2018ApJ...855L...1C/abstract" target="_blank" rel="noopener noreferrer">Read the paper</a> <a class="paper-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119640912.ch9" target="_blank" rel="noopener noreferrer">Read my contributed book chapter</a></div>
             </div>
+          </article>
+          <article class="research-card">
+            <div class="research-visual"><img src="figures/researchgraph3_c.png" alt="Research illustration of climate, spin-orbit dynamics and habitability" loading="lazy" decoding="async"></div>
+            <div class="research-body">
+              <h3>Applying 3D chemistry-climate models (CCM) to understand planetary habitability</h3>
+              <p>Using a suite of 3D climate and chemistry models, we simulated the distribution of biosignature gases and the effects of spin–orbit dynamics on planetary glaciations.</p>
+              <div class="paper-links"><a class="paper-link" href="https://ui.adsabs.harvard.edu/abs/2018ApJ...868L...6C/abstract" target="_blank" rel="noopener noreferrer">Read paper #1</a> <a class="paper-link" href="https://ui.adsabs.harvard.edu/abs/2023ApJ...946L..32C/abstract" target="_blank" rel="noopener noreferrer">Read paper #2</a></div>
+            </div>
+          </article>
+          <article class="research-card">
+            <div class="research-visual"><img src="figures/researchgraph3_d.png" alt="Research illustration of volatile accretion in compact planetary systems" loading="lazy" decoding="async"></div>
+            <div class="research-body">
+              <h3>Volatile Accretion on Forming Young Worlds</h3>
+              <p>We integrated N-body accretion simulations with a volatile growth/loss model to calculate the range of possible N₂, CO₂, and H₂O combinations on TRAPPIST-1–like compact systems.</p>
+              <div class="paper-links"><a class="paper-link" href="https://iopscience.iop.org/article/10.3847/2041-8213/adf282/meta" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
+            </div>
+          </article>
+          <article class="research-card">
+            <div class="research-visual"><img src="figures/researchgraph3_e.png" alt="Research illustration of exoplanet atmospheric spectra" loading="lazy" decoding="async"></div>
+            <div class="research-body">
+              <h3>Modeling JWST transmission spectra of terrestrial planets</h3>
+              <p>We employed 3D high-top chemistry-climate models to simulate synchronously locked planets and model their transmission spectra through the eyes of the new James Webb Space Telescope.</p>
+              <div class="paper-links"><a class="paper-link" href="https://iopscience.iop.org/article/10.3847/1538-4357/ab4f7e" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
+            </div>
+          </article>
+          <article class="research-card">
+            <div class="research-visual"><img src="figures/researchgraph3_f.png" alt="Research illustration of sub-Neptune interiors and atmospheric escape" loading="lazy" decoding="async"></div>
+            <div class="research-body">
+              <h3>Interior structure &amp; atmospheric escape from Neptunes</h3>
+              <p>We modified and used stellar evolution models to calculate the interiors of photoevaporating sub-Neptune-sized planets, also known as &quot;Kepler planets&quot;.</p>
+              <div class="paper-links"><a class="paper-link" href="https://ui.adsabs.harvard.edu/abs/2016ApJ...831..180C/abstract" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
+            </div>
+          </article>
+      </div>
+    </section>
 
+    <section id="teaching" class="panel" aria-labelledby="teaching-title">
+      <h2 class="section-title" id="teaching-title">Teaching.</h2>
+      <div class="split-layout teaching-layout">
+        <div class="prose">
+          <p>Florida Tech is one of the few institutions in the world that offer degrees across astronomy, astrophysics, astrobiology, and planetary science. As such, I have taught a broad range of courses across physics and planetary sciences at both the undergraduate and graduate levels.</p>
+<p>In my introductory courses such as PHY 2001/2002, I emphasize conceptual grounding using visual intuition and real physical examples to help students understand difficult ideas.</p>
+<p>In intermediate and advanced classes, I integrate computational modeling and research-style problem solving to prepare students for scientific work. At the junior/senior level, I have taught SPS 3010 Geo &amp; Planetary Physics and SPS 4031 Planet Formation.</p>
+<p>I have also developed and taught specialized upper-level electives, such as SPS 5031 (Exo)planetary Atmospheres, that blend lectures, student presentations, and current research.</p>
+<p>Please feel free to contact me if you are interested in sampling my current or previous teaching materials.</p>
+        </div>
+        <figure class="photo-frame teaching-photo">
+          <img src="figures/teaching1.jpg" alt="Howard Chen teaching at Florida Tech" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section id="outreach" class="panel" aria-labelledby="outreach-title">
+      <h2 class="section-title" id="outreach-title">Outreach &amp; Media.</h2>
+      <div class="outreach-grid">
+        <article class="editorial-card">
+          <figure class="photo-frame"><img src="figures/outreach1.jpg" alt="Science outreach activity" loading="lazy" decoding="async"></figure>
+          <div class="editorial-body prose">
+            <h3>Outreach.</h3>
+            <p>I am the lead developer of lesson plans for the non-profit organization <a href="https://skydayproject.com/" target="_blank" rel="noopener noreferrer"> Only One Sky</a>. These courses are aimed at grade school and middle school aged students. The overarching goal is to combine art and science to inspire wonder about the Earth and sky, and transmit the importance of scientific inquiry in today's society.<br> Here is an example of but one out of many contributions I have made to the <i>Only One Sky</i> Organization: <a href="https://skydayproject.com/stars/">Lesson on Stars</a>.<br> <br> During my graduate student career, I was involved in many organizations focused on the Chicago area. I was an active participant in CIERA's summer <a href="https://ciera.northwestern.edu/2019/08/02/students-in-2019-high-school-summer-research-experience-in-astronomy-present-their-research-at-annual-poster-session/" target="_blank" rel="noopener noreferrer"> high school research</a> program. I also volunteered at Niles Township High School District, specifically being a part of the Ask an Expert Day at <a href="https://www.niles-hs.k12.il.us/north" target="_blank" rel="noopener noreferrer"> Niles North High School</a>.</p>
+          </div>
+        </article>
+        <article class="editorial-card">
+          <figure class="photo-frame"><img src="figures/exss4.png" alt="Conference presentation at Extreme Solar Systems IV" loading="lazy" decoding="async"></figure>
+          <div class="editorial-body prose">
+            <h3>Conference Presentations.</h3>
+            <p>I have been fortunate enough to present my research at many major astronomy and exoplanets conferences. Some venues include Extreme Solar Systems IV in Reykjavik, Iceland (pictured) in 2019, AOGS in Singapore (2023 and 2025), and ExSS V in New Zealand in 2024.</p>
+          </div>
+        </article>
+      </div>
+      <article class="editorial-card media-card">
+        <figure class="photo-frame"><img src="figures/media_screenshot.png" alt="Examples of media coverage of my research" loading="lazy" decoding="async"></figure>
+        <div class="editorial-body prose">
+          <h3>Media Appearances.</h3>
+          <p>My work has attracted some media attention over the years! In particular, I have had my work on the habitability of exoplanets covered by news outlets such as <a href="https://edition.cnn.com/2025/09/18/science/exoplanet-possibly-habitable" target="_blank" rel="noopener noreferrer"> CNN (latest 2025 CNN interview)</a>, <a href="https://www.cnn.com/2019/11/11/world/potentially-habitable-exoplanets-scn/index.html" target="_blank" rel="noopener noreferrer"> CNN (back in 2019)</a>, <a href="https://www.newsweek.com/scientists-exoplanets-host-alien-life-1471253?utm_medium=Social&amp;utm_source=Twitter&amp;utm_campaign=NewsweekTwitte" target="_blank" rel="noopener noreferrer"> Newsweek</a>, <a href="https://www.independent.co.uk/tech/nasa-alien-life-exoplanets-study-new-3d-chemistry-water-m-dwarf-a9199146.html" target="_blank" rel="noopener noreferrer"> The Independent</a>, and <a href="https://www.geekwire.com/2019/3-d-climate-modeling-fine-tune-search-signs-alien-life/" target="_blank" rel="noopener noreferrer"> Geekwire</a>. My work with Avi Loeb has been covered by <a href="https://www.space.com/39828-black-hole-bursts-create-super-earths.html" target="_blank" rel="noopener noreferrer"> Space.com</a> and <a href="https://physicstoday.scitation.org/do/10.1063/pt.6.1.20180319a/full/" target="_blank" rel="noopener noreferrer"> Physics Today</a>.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="personal" class="panel" aria-labelledby="personal-title">
+      <h2 class="section-title" id="personal-title">Outside of work.</h2>
+      <div class="split-layout personal-layout">
+        <figure class="photo-frame go-photo"><img src="figures/go_chess.jpg" alt="A game of Go" loading="lazy" decoding="async"></figure>
+        <div class="prose"><p>I am an avid (but casual) Go player.<br> As a child, I was mentored by my dad with the Ways of Go and fell in love with it ever since. Go chess is beautiful because of its complexity hidden in its simplicity. I quote Wikipedia “Despite its relatively simple rules, Go is very complex, even more so than chess.” In fact, a bit of research indicates that the number of possible Go games with different outcomes is on the order of 10<sup>100</sup>, more than the total number of atoms in the observable Universe.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="panel contact-panel" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Get in contact.</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Email</h3>
+          <a class="contact-email" href="mailto:hchen@fit.edu">hchen@fit.edu</a>
+          <a class="text-link" href="mailto:howard.chen@nasa.gov">howard.chen@nasa.gov</a>
+        </div>
+        <div>
+          <h3>Florida Tech</h3>
+          <address>150 W University Blvd<br>Melbourne, FL 32901</address>
+        </div>
+        <div>
+          <h3>Profiles</h3>
+          <div class="contact-profiles">
+            <a class="text-link" href="https://scholar.google.com/citations?user=d-TJOc4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="text-link" href="https://github.com/hwchen1996" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="text-link" href="https://twitter.com/SkepticalBlver" target="_blank" rel="noopener noreferrer">Twitter / X</a>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="yd-cat" style="background-color:transparent">
-          <div class="container">
-            <div class="ft-inner ft-inverted align-center" style="background-color:transparent">
-              <div class="ft-image f-image-inverted">
-                <img class="img-fluid" src="figures/go_chess.jpg"
-                     style="width:500px;height:auto"
-                     alt="Feature">
-              </div>
-              <div class="ft-text">
-                <div class="ft-content">
-                  <h2 style="color:#FFF">Outside of work.</h2>
-                  <p style="color:#d4cfcd"> I am an avid (but casual) Go player.<br>
+  <footer class="site-footer">
+    <div><span>Howard Chen</span><span class="footer-dash"> / </span><span>Florida Institute of Technology</span></div>
+    <a href="#main" class="text-link">Back to top ↑</a>
+  </footer>
 
-                  As a child, I was mentored by my dad with the Ways of Go
-                  and fell in love with it ever since. Go chess is beautiful because
-                  of its complexity hidden in its simplicity. I quote Wikipedia
-                  “Despite its relatively simple rules, Go is very complex, even
-                  more so than chess.” In fact, a bit of research indicates that
-                  the number of possible Go games with different outcomes is on
-                  the order of 10^100, more than the total number of atoms in
-                  the observable Universe.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Faq Section -->
-        <div id="contact" class="yd_faqs">
-          <div class="container">
-            <div class="faq_inner" style="background-color:transparent;">
-              <div class="col-md-10 offset-md-1">
-                <div class="faq_intro">
-                  <h2 style="color:#FFF">Get in contact.</h2>
-                </div>
-              <h3 style="color:#FFF"><a href="mailto:howard.chen@nasa.gov">
-                <i class="fa fa-envelope fa-1x" style="color:#FFF"></i>
-              </a>&nbsp;&nbsp; hchen@fit.edu</h3>
-              <br>
-              <h3 style="color:#FFF">
-                <i class="fa fa-home fa-1x" style="color:#FFF"></i>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Florida Tech<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;150 W University Blvd<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Melbourne, FL, 32901
-                 </h3>
-               </div>
-            </div>
-          </div>
-        </div>
-        <!-- Faq Section End -->
-
-
-
-
-        <!-- Footer -->
-        <div class="footer">
-          <div class="container">
-            <div class="row text-center">
-              <div class="col-lg-2 col-md-3 col-sm-12">
-                <div class="footer-logo">
-                  <h2>Howard Chen</h2>
-                </div>
-              </div>
-              <div class="col-lg-6 col-md-6 col-sm-12"></div>
-
-              <div class="col-lg-4 col-md-3 col-sm-12">
-                <div class="footer-links">
-                  <ul>
-                    <li><a href="https://twitter.com/SkepticalBlver" target="_blank">
-                      <i class="fa fa-twitter fa-2x"style="color:#FFF"></i></a></li>
-                    <li><a href="https://github.com/hwchen1996" target="_blank">
-                      <i class="fa fa-github fa-2x" style="color:#FFF"></i></a>
-                    </li>
-
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <!-- Scroll To Top -->
-              <a id="back-top" class="back-to-top js-scroll-trigger" href="#main"></a>
-          <!-- Scroll To Top Ends-->
-          </div>
-        </div>
-      </div> <!-- Main -->
-    </div><!-- Wrapper -->
-
-
-    <!-- Jquery and Js Plugins -->
-    <script src="assets/js/jquery-2.1.1.js"></script>
-    <script src="assets/js/popper.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-    <script src="assets/js/jquery.validate.min.js"></script>
-    <script src="assets/js/plugins.js"></script>
-    <script src="assets/js/custom.js"></script>
-  </body>
+  <script>
+    // Accessible, dependency-free mobile navigation.
+    const toggle = document.querySelector('.menu-toggle');
+    const navigation = document.getElementById('site-nav');
+    function closeMenu() {
+      toggle.setAttribute('aria-expanded', 'false');
+      navigation.classList.remove('is-open');
+    }
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      navigation.classList.toggle('is-open', open);
+    });
+    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+    const breakpoint = window.matchMedia('(min-width: 841px)');
+    breakpoint.addEventListener('change', event => { if (event.matches) closeMenu(); });
+  </script>
+</body>
 </html>
+
 
 
 
