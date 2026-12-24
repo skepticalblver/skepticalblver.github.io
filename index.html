@@ -14,7 +14,7 @@
     :root {
       color-scheme: dark;
       --bg: #080d16;
-      --panel: rgba(13, 20, 32, .91);
+      --panel: rgba(13, 20, 32, .68);
       --card: rgba(9, 15, 25, .68);
       --line: rgba(190, 211, 236, .16);
       --line-strong: rgba(190, 211, 236, .28);
@@ -35,7 +35,7 @@
     }
     body::before {
       content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image: linear-gradient(140deg, rgba(6, 11, 19, .86), rgba(8, 15, 25, .92)), url('figures/background.jpg');
+      background-image: linear-gradient(140deg, rgba(6, 11, 19, .10), rgba(8, 15, 25, .20)), url('figures/background.jpg');
       background-position: center; background-size: cover;
     }
     h1, h2, h3, p, blockquote, figure { margin: 0; }
@@ -89,7 +89,7 @@
     .institution-logo .nasa-logo { height: 72px; }
     .panel { padding: clamp(24px, 4vw, 44px); margin: 28px 0; scroll-margin-top: 12px; }
     .section-title { font-size: clamp(28px,3.4vw,38px); font-weight: 700; margin-bottom: 26px; }
-    .news-panel { background: rgba(13,20,32,.91); }
+    .news-panel { background: var(--panel); }
     .news-list { display: grid; }
     .news-item { padding: 23px 0; border-bottom: 1px solid var(--line); }
     .news-item:first-child { padding-top: 0; }
@@ -429,6 +429,7 @@
   </script>
 </body>
 </html>
+
 
 
 
